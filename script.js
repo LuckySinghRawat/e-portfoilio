@@ -129,6 +129,14 @@ function renderAchievements() {
     }).join("");
 }
 
+function renderBadges() {
+    document.getElementById("badges-track").innerHTML = SITE_CONFIG.badges.map((badge) => `
+        <article class="badge-card" aria-label="${escapeHTML(badge.name)}">
+          <img src="${escapeHTML(badge.image)}" alt="${escapeHTML(badge.name)} badge" loading="lazy">
+          <h3>${escapeHTML(badge.name)}</h3>
+        </article>`).join("");
+}
+
 function setupCarousel(name) {
     const shell = document.querySelector(`[data-carousel="${name}"]`);
     const track = shell.querySelector(".carousel-track");
@@ -181,8 +189,18 @@ function setupCarousel(name) {
     });
     track.addEventListener("pointerup", () => { pointerStart = null; });
     track.addEventListener("pointercancel", () => { pointerStart = null; });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
-    const initialCard = cards[Math.min(1, cards.length - 1)];
+    window.addEventListener("resize", () => {
+        scheduleUpdate();
+        if (name === "badges") {
+            requestAnimationFrame(() => {
+                cards.find((card) => card.classList.contains("is-active"))
+                    ?.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
+                scheduleUpdate();
+            });
+        }
+    }, { passive: true });
+    const initialIndex = name === "badges" ? Math.floor(cards.length / 2) : Math.min(1, cards.length - 1);
+    const initialCard = cards[initialIndex];
     const trackBounds = track.getBoundingClientRect();
     const initialBounds = initialCard.getBoundingClientRect();
     track.scrollLeft += initialBounds.left - trackBounds.left - (track.clientWidth - initialBounds.width) / 2;
@@ -256,10 +274,12 @@ async function initializePortfolio() {
         renderSkills();
         renderProjects();
         renderAchievements();
+        renderBadges();
         setupNavigation();
         setupPhoto();
         setupCarousel("projects");
         setupCarousel("achievements");
+        setupCarousel("badges");
         setupTypingEffect();
         document.getElementById("resume-link").href = SITE_CONFIG.assets.resume;
         document.getElementById("copyright-year").textContent = new Date().getFullYear();

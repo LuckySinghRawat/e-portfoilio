@@ -16,6 +16,7 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M32 8 51 16v14c0 12-8 21-19 27C21 51 13 42 13 30V16z' fill='none' stroke='%2300a8ff' stroke-width='4'/%3E%3Cpath d='m23 32 6 6 13-14' fill='none' stroke='%23eaf6ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="./images/profile.jpg" fetchpriority="high">
 </head>
 
 <body>
@@ -32,6 +33,7 @@
         <li><a class="nav-link" href="#skills">Skills</a></li>
         <li><a class="nav-link" href="#projects">Projects</a></li>
         <li><a class="nav-link" href="#achievements">Achievements</a></li>
+        <li><a class="nav-link" href="#badges">Badges</a></li>
         <li><a class="nav-link" href="#connect">Connect</a></li>
       </ul>
     </nav>
@@ -42,7 +44,8 @@
       <div class="hero-content">
         <div class="avatar-shell" id="avatar-shell">
           <span class="avatar-fallback" aria-hidden="true">LSR</span>
-          <img id="profile-photo" src="profile.jpg" alt="Profile photo of Lucky Singh Rawat" fetchpriority="high">
+          <img id="profile-photo" src="profile.jpg" alt="Profile photo of Lucky Singh Rawat" loading="eager"
+            fetchpriority="high" decoding="async">
         </div>
         <p class="eyebrow">Security-minded learner</p>
         <h1 id="hero-title">Lucky Singh <span class="accent">Rawat</span></h1>
@@ -145,6 +148,30 @@
           <div class="carousel-track" id="achievements-track" tabindex="0"
             aria-label="Achievements carousel. Use left and right arrow keys to browse."></div>
           <p class="carousel-status" id="achievements-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="badges" aria-labelledby="badges-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Badges</p>
+          <h2 id="badges-title">Learning recognized, <span class="accent">one badge at a time.</span></h2>
+        </div>
+        <div class="carousel-shell" data-carousel="badges">
+          <div class="carousel-controls">
+            <button class="carousel-button" type="button" data-direction="previous" aria-label="Previous badge"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg></button>
+            <button class="carousel-button" type="button" data-direction="next" aria-label="Next badge"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg></button>
+          </div>
+          <div class="carousel-track" id="badges-track" tabindex="0"
+            aria-label="Badges carousel. Use left and right arrow keys to browse."></div>
+          <p class="carousel-status" id="badges-status" aria-live="polite"></p>
         </div>
       </div>
     </section>

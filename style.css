@@ -748,6 +748,11 @@ img {
     align-items: flex-start;
 }
 
+.carousel-shell[data-carousel="badges"] .carousel-track {
+    --carousel-card-width: min(420px, 72%);
+    align-items: center;
+}
+
 .carousel-track::before,
 .carousel-track::after {
     content: "";
@@ -911,6 +916,50 @@ img {
 
 .achievement-card {
     min-height: 0;
+}
+
+.badge-card {
+    display: flex;
+    flex: 0 0 var(--carousel-card-width);
+    height: 200px;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    scroll-snap-align: center;
+    border: 1px solid var(--line);
+    background: linear-gradient(150deg, rgba(13, 25, 41, .96), rgba(7, 13, 23, .98));
+    opacity: .63;
+    transform: scale(.94);
+    transition: opacity .28s ease, transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.badge-card.is-active {
+    z-index: 1;
+    border-color: rgba(0, 168, 255, .65);
+    opacity: 1;
+    transform: scale(1.035);
+    box-shadow: 0 0 31px rgba(0, 128, 226, .18);
+}
+
+.badge-card:hover {
+    border-color: rgba(0, 168, 255, .42);
+}
+
+.badge-card img {
+    display: block;
+    width: min(100%, 150px);
+    height: 150px;
+    object-fit: contain;
+}
+
+.badge-card h3 {
+    margin: 17px 0 0;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
 }
 
 .achievement-inner {
@@ -1077,6 +1126,10 @@ img {
         --carousel-card-width: calc((100% - 17px) / 2 + 5px);
     }
 
+    .carousel-shell[data-carousel="badges"] .carousel-track {
+        --carousel-card-width: min(420px, 72%);
+    }
+
     .connect-content {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -1198,6 +1251,11 @@ img {
 
     .carousel-shell[data-carousel="projects"] .carousel-track {
         --carousel-card-width: calc(100% - 20px);
+    }
+
+    .carousel-shell[data-carousel="badges"] .carousel-track {
+        --carousel-card-width: min(76%, 290px);
+        gap: 13px;
     }
 
     .project-card.is-active,

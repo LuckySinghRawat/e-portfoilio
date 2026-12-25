@@ -37,11 +37,11 @@
       "stats": [
         {
           "label": "Capability score",
-          "value": "20"
+          "value": "41"
         },
         {
           "label": "Rank",
-          "value": "Top 30%"
+          "value": "Top 15%"
         }
       ]
     },
@@ -82,16 +82,7 @@
       "mark": "M",
       "username": "LuckySinghRawat",
       "url": "https://medium.com/@cyberboy3131",
-      "stats": [
-        {
-          "label": "Blogs",
-          "value": "[Coming Soon]"
-        },
-        {
-          "label": "Blogs",
-          "value": "[Coming Soon]"
-        }
-      ]
+      "stats": []
     }
   ],
   "skills": [
@@ -400,6 +391,44 @@
       "progressLabel": "Next milestone",
       "progressText": "Forword",
       "progress": 90
+    }
+  ],
+  "badges": [
+    {
+      "name": "Ethical Hacker",
+      "image": "./Files/Badges/ethical-hacker.png"
+    },
+    {
+      "name": "AWS Academy Graduate: Cloud Security Foundations",
+      "image": "./Files/Badges/aws-academy-graduate-cloud-security-foundations-tra.png"
+    },
+    {
+      "name": "AWS Cloud Quest: Cloud Practitioner",
+      "image": "./Files/Badges/aws-cloud-quest-cloud-practitioner-training-badge.png"
+    },
+    {
+      "name": "AWS Knowledge: Cloud Essentials",
+      "image": "./Files/Badges/aws-knowledge-cloud-essentials-training-badge.png"
+    },
+    {
+      "name": "ISC2 Candidate",
+      "image": "./Files/Badges/isc2-candidate.png"
+    },
+    {
+      "name": "Linux",
+      "image": "./Files/Badges/linux.png"
+    },
+    {
+      "name": "SOC Simulator: First Alert Closed",
+      "image": "./Files/Badges/soc-sim-first-alert-closed.png"
+    },
+    {
+      "name": "SOC Simulator: First Scenario Completed",
+      "image": "./Files/Badges/soc-sim-first-scenario-completed.png"
+    },
+    {
+      "name": "Advent of Code 5",
+      "image": "./Files/Badges/aoc5.png"
     }
   ]
 }
