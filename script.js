@@ -199,7 +199,7 @@ function setupCarousel(name) {
             });
         }
     }, { passive: true });
-    const initialIndex = name === "badges" ? Math.floor(cards.length / 2) : Math.min(1, cards.length - 1);
+    const initialIndex = Math.min(1, cards.length - 1);
     const initialCard = cards[initialIndex];
     const trackBounds = track.getBoundingClientRect();
     const initialBounds = initialCard.getBoundingClientRect();
@@ -257,12 +257,12 @@ function setupPhoto() {
     const showPhoto = () => shell.classList.add("image-loaded");
     photo.addEventListener("load", showPhoto);
     photo.addEventListener("error", () => photo.remove());
-    photo.src = SITE_CONFIG.assets.photo;
     if (photo.complete && photo.naturalWidth > 0) showPhoto();
 }
 
 async function initializePortfolio() {
     try {
+        setupPhoto();
         const response = await fetch("data.json");
         if (!response.ok) throw new Error(`Could not load data.json (${response.status})`);
         SITE_CONFIG = await response.json();
@@ -276,7 +276,6 @@ async function initializePortfolio() {
         renderAchievements();
         renderBadges();
         setupNavigation();
-        setupPhoto();
         setupCarousel("projects");
         setupCarousel("achievements");
         setupCarousel("badges");
